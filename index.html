@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KanjiSapphire — Lessons 1 to 11 Complete (Icy Sapphire)</title>
+  <style>
+    :root {
+      --bg-1: #041526;
+      --bg-2: #0c3b66;
+      --bg-3: #2288cc;
+      --ice: #e8f9ff;
+      --sapphire: #38bdf8;
+      --sapphire-dark: #0369a1;
+      --glass: rgba(224, 247, 255, 0.13);
+      --glass-strong: rgba(224, 247, 255, 0.23);
+      --border: rgba(186, 238, 255, 0.42);
+      --text: #f4fcff;
+      --muted: #bae6fd;
+      --ok: #2dd4bf;
+      --bad: #fb7185;
+      --gold: #7dd3fc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", "Noto Sans Myanmar", "Hiragino Sans", sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(186, 238, 255, 0.34), transparent 42%),
+        radial-gradient(circle at 82% 22%, rgba(56, 189, 248, 0.28), transparent 46%),
+        radial-gradient(circle at 50% 92%, rgba(14, 165, 233, 0.32), transparent 50%),
+        linear-gradient(150deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      background-attachment: fixed;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(4, 21, 38, 0.76);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.16);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--ice);
+      text-shadow: 0 0 14px rgba(125, 211, 252, 0.5);
+    }
+
+    .stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      color: var(--text);
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active { transform: scale(0.96); }
+
+    .btn {
+      background: linear-gradient(135deg, #7dd3fc, var(--sapphire) 45%, var(--sapphire-dark));
+      color: #03192e;
+      border: 1px solid rgba(224, 247, 255, 0.55);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+    }
+
+    .btn-glass {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .btn-glass:hover, .btn:hover { opacity: 0.94; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(2, 18, 38, 0.42);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Learning Path */
+    .path-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      padding: 20px 0;
+    }
+
+    .node-row {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .lesson-node {
+      width: 245px;
+      padding: 16px;
+      border-radius: 22px;
+      background: var(--glass);
+      border: 2px solid var(--border);
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.24);
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lesson-node:hover {
+      transform: translateY(-4px);
+      background: var(--glass-strong);
+      border-color: #e0f7ff;
+    }
+
+    .lesson-node.done {
+      border-color: var(--ok);
+      background: rgba(45, 212, 191, 0.16);
+    }
+
+    .node-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #e0f7ff, #38bdf8 55%, #0284c7);
+      color: #03192e;
+      box-shadow: 0 0 18px rgba(125, 211, 252, 0.55);
+    }
+
+    .lesson-node.done .node-circle {
+      background: linear-gradient(135deg, #99f6e4, #14b8a6);
+      color: #042f2e;
+    }
+
+    .node-title { font-weight: 800; font-size: 1.05rem; }
+    .node-sub { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #e0f7ff, #38bdf8 60%, #0284c7);
+      color: #03192e;
+      border-color: transparent;
+    }
+
+    /* List View */
+    .kanji-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .kanji-card {
+      background: rgba(224, 247, 255, 0.09);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kanji-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kanji-char {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--ice);
+      text-shadow: 0 0 22px rgba(125, 211, 252, 0.7), 0 0 6px rgba(255, 255, 255, 0.45);
+    }
+
+    .sound-btn {
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.32), rgba(2, 132, 199, 0.35));
+      border: 1px solid rgba(186, 238, 255, 0.55);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .meaning { font-size: 1.05rem; font-weight: 700; color: #e0f7ff; }
+    .reading { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+    .example {
+      font-size: 0.85rem;
+      background: rgba(4, 21, 38, 0.48);
+      border: 1px solid rgba(186, 238, 255, 0.2);
+      padding: 8px 10px;
+      border-radius: 10px;
+      line-height: 1.45;
+    }
+
+    /* Flashcard */
+    .flash-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .flashcard {
+      width: 100%;
+      max-width: 420px;
+      min-height: 270px;
+      border-radius: 22px;
+      background: rgba(224, 247, 255, 0.14);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    /* Canvas */
+    .canvas-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    canvas {
+      background: linear-gradient(180deg, rgba(240, 251, 255, 0.98), rgba(214, 244, 255, 0.95));
+      border-radius: 18px;
+      border: 3px solid #7dd3fc;
+      touch-action: none;
+      max-width: 100%;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+
+    /* Quiz */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .opt-btn {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(224, 247, 255, 0.12);
+      border: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .opt-btn.correct { background: rgba(45, 212, 191, 0.42); border-color: var(--ok); }
+    .opt-btn.wrong { background: rgba(251, 113, 133, 0.42); border-color: var(--bad); }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 12, 24, 0.76);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .note-item {
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(224, 247, 255, 0.1);
+      line-height: 1.55;
+      font-size: 0.93rem;
+    }
+
+    .audio-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand" onclick="goHome()">💎 KanjiSapphire</div>
+  <div class="stats">
+    <div class="pill">🔥 <span id="streak">0</span></div>
+    <div class="pill">⭐ <span id="xp">0</span> XP</div>
+    <div class="pill">❤️ <span id="hearts">5</span></div>
+    <button class="btn-glass" onclick="toggleNotes(true)">📘 Note</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HOME VIEW -->
+  <section id="homeView">
+    <div class="card" style="text-align:center; margin-bottom:18px;">
+      <h1 style="font-size:1.6rem; margin-bottom:6px;">ဂျပန် Kanji လေ့လာရန် (Lessons 1 - 11)</h1>
+      <p style="color:var(--muted); font-size:0.95rem;">
+        Icy Sapphire Theme • Kanji ၁၁၀ လုံး • အသံထွက် • Flashcards • ရေးလေ့ကျင့် • Quiz
+      </p>
+      <div class="audio-status" id="audioStatus">🔊 အသံထွက်စနစ် အသင့်ဖြစ်ပါပြီ (Native + Online Fallback)</div>
+    </div>
+    <div id="pathContainer" class="path-wrap"></div>
+  </section>
+
+  <!-- LESSON VIEW -->
+  <section id="lessonView" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+      <button class="btn-glass" onclick="goHome()">← Lessons သို့ပြန်မည်</button>
+      <div id="lessonHeader" style="font-weight:800; font-size:1.15rem;"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('list', this)">📚 List</button>
+      <button class="tab-btn" onclick="switchTab('flash', this)">🃏 Flashcards</button>
+      <button class="tab-btn" onclick="switchTab('write', this)">✍️ Writing</button>
+      <button class="tab-btn" onclick="switchTab('quiz', this)">🎯 Quiz</button>
+    </div>
+
+    <div id="tabContent" class="card"></div>
+  </section>
+</main>
+
+<!-- NOTES MODAL -->
+<div id="notesModal" class="modal-bg hidden" onclick="if(event.target===this) toggleNotes(false)">
+  <div class="card modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h2>📘 အရေးကြီး Kanji မှတ်စုများ</h2>
+      <button class="btn-glass" onclick="toggleNotes(false)">✕</button>
+    </div>
+    <div class="note-item">
+      <b>Kunyomi (ဂျပန်မူရင်းအသံ):</b> ကန်ဂျီတစ်လုံးတည်း သီးသန့်ရပ်တည်သောအခါ သို့မဟုတ် Hiragana နှင့် တွဲရေးသောအခါ သုံးသည်။ (ဥပမာ: 月 = つき, 水 = みず)
+    </div>
+    <div class="note-item">
+      <b>Onyomi (တရုတ်ဆင်းသက်အသံ):</b> ကန်ဂျီ ၂ လုံး သို့မဟုတ် ၂ လုံးထက်ပို၍ ပေါင်းစပ်ဝေါဟာရ ဖြစ်လာသောအခါ သုံးသည်။ (ဥပမာ: 月曜日 = げつようび, 水道 = すいどう)
+    </div>
+    <div class="note-item">
+      <b>月 (လ) & 日 (ရက်):</b> လအမည်များတွင် がつ (Gatsu) သုံးပြီး လအရေအတွက်တွင် げつ (Getsu) သုံးသည်။ ရက်စွဲ ၁-၁၀ ရက်သည် Kunyomi အထူးသံ (ついたち, ふつか...) ဖြစ်သည်။
+    </div>
+    <div class="note-item">
+      <b>人 (လူ ရေတွက်နည်း):</b> ၁ ယောက် = ひとり, ၂ ယောက် = ふたり, ၃ ယောက်နှင့်အထက် = さんにん, よにん...
+    </div>
+  </div>
+</div>
+
+<script>
+// ================= AUDIO ENGINE (Native TTS + Online Fallback) =================
+let jaVoice = null;
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+  const voices = speechSynthesis.getVoices();
+  jaVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ja")) || null;
+  const status = document.getElementById("audioStatus");
+  if (status) {
+    status.textContent = jaVoice
+      ? `🔊 အသံထွက်စနစ်: ${jaVoice.name} (${jaVoice.lang})`
+      : "🔊 အသံထွက်စနစ်: Online Fallback Mode (Google TTS)";
+  }
+}
+if ("speechSynthesis" in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function playJapaneseAudio(text) {
+  if (!text) return;
+  const cleanText = String(text).trim();
+
+  if ("speechSynthesis" in window && jaVoice) {
+    try {
+      speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = "ja-JP";
+      utter.voice = jaVoice;
+      utter.rate = 0.9;
+      speechSynthesis.speak(utter);
+      return;
+    } catch (e) {}
+  }
+
+  try {
+    const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encodeURIComponent(cleanText)}`;
+    const audio = new Audio(url);
+    audio.play().catch(() => {
+      if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(cleanText);
+        utter.lang = "ja-JP";
+        speechSynthesis.speak(utter);
+      }
+    });
+  } catch (e) {
+    alert("ဤစက်တွင် အသံဖွင့်၍ မရသေးပါ။");
+  }
+}
+
+// ================= COMPLETE DATA: LESSONS 1 TO 11 (110 KANJI) =================
+const LESSONS = [
+  { id: 1, title: "Lesson 1", sub: "絵からできた漢字 1 (သဘာဝ)", items: [
+    ["山","やま (Yama)","サン (San)","တောင်","山(やま), 富士山(ふじさん), 火山(かさん)"],
+    ["川","かわ (Kawa)","セン (Sen)","မြစ်","川(かわ), 小川(おがわ), 河川(かせん)"],
+    ["田","た (Ta)","デン (Den)","လယ်ကွင်း","田んぼ(たんぼ), 田中(たなか), 水田(すいでん)"],
+    ["日","ひ/び (Hi/Bi)","ニチ/ジツ","နေ / နေ့","日(ひ), 日曜日(にちようび), 日本(にほん)"],
+    ["月","つき (Tsuki)","ゲツ/ガツ","လ (Moon/Month)","月(つき), 今月(こんげつ), 月曜日(げつようび)"],
+    ["火","ひ (Hi)","カ (Ka)","မီး","火曜日(かようび), 火事(かじ)"],
+    ["水","みず (Mizu)","スイ (Sui)","ရေ","水(みず), 水着(みずぎ), 水曜日(すいようび), 水道(すいどう)"],
+    ["木","き (Ki)","モク/ボク","သစ်ပင်","木曜日(もくようび), 大木(たいぼく)"],
+    ["金","かね (Kane)","キン (Kin)","ရွှေ / ပိုက်ဆံ","お金(おかね), 金曜日(きんようび), 金(きん)"],
+    ["土","つち (Tsuchi)","ド/ト (Do/To)","မြေကြီး","土(つち), 土曜日(どようび), 土木(どぼく)"]
+  ]},
+  { id: 2, title: "Lesson 2", sub: "数字 (Numbers 1 - 10)", items: [
+    ["一","ひとつ","イチ/イツ","တစ် (၁)","一つ(ひとつ), 一日(ついたち), 一月(いちがつ), 一人(ひとり)"],
+    ["二","ふたつ","ニ","နှစ် (၂)","二つ(ふたつ), 二日(ふつか), 二月(にがつ), 二人(ふたり)"],
+    ["三","みっつ","サン","သုံး (၃)","三つ(みっつ), 三日(みっか), 三月(さんがつ), 三角(さんかく)"],
+    ["四","よっつ/よん","シ","လေး (၄)","四つ(よっつ), 四日(よっか), 四月(しがつ), 四季(しき)"],
+    ["五","いつつ","ゴ","ငါး (၅)","五つ(いつつ), 五日(いつか), 五月(ごがつ), 五感(ごかん)"],
+    ["六","むっつ","ロク","ခြောက် (၆)","六つ(むっつ), 六日(むいか), 六月(ろくがつ)"],
+    ["七","ななつ/なな","シチ","ခုနစ် (၇)","七つ(ななつ), 七日(なのか), 七月(しちがつ), 七時(しちじ)"],
+    ["八","やっつ","ハチ","ရှစ် (၈)","八つ(やっつ), 八日(ようか), 八月(はちがつ), 八百屋(やおや)"],
+    ["九","ここのつ","キュウ/ク","ကိုး (၉)","九つ(ここのつ), 九日(ここのか), 九月(くがつ)"],
+    ["十","とお","ジュウ/ジッ","ဆယ် (၁၀)","十(とお), 十日(とおか), 十月(じゅうがつ), 十分(じゅうぶん)"]
+  ]},
+  { id: 3, title: "Lesson 3", sub: "数字と記号 (ကိန်းဂဏန်းနှင့် သင်္ကေတ)", items: [
+    ["百","-","ヒャク/ビャク/ピャク","တစ်ရာ (100)","百(ひゃく), 三百(さんびゃく), 六百(ろっぴゃく)"],
+    ["千","ち","セン/ゼン","တစ်ထောင် (1000)","千(せん), 三千(さんぜん), 千葉(ちば)"],
+    ["万","-","マン/バン","တစ်သောင်း (10000)","一万円(いちまんえん), 万国(ばんこく)"],
+    ["円","まるい","エン","ယန်းငွေ / စက်ဝိုင်း","百円(ひゃくえん), 円高(えんだか), 円い(まるい)"],
+    ["年","とし","ネン","နှစ် (Year)","今年(ことし), 去年(きょねん), 毎年(まいとし)"],
+    ["上","うえ/あがる","ジョウ","အပေါ် / တက်","上(うえ), 上がる(あがる), 上手(じょうず)"],
+    ["下","した/さがる","カ/ゲ","အောက် / ဆင်း","下(した), 下がる(さがる), 地下鉄(ちかてつ)"],
+    ["中","なか","チュウ/ジュウ","အလယ် / အတွင်း","中(なか), 中学校(ちゅうがっこう), 一日中(いちにちじゅう)"],
+    ["半","-","ハン","တစ်ဝက် / ခွဲ","半分(はんぶん), 2時半(にじはん), 半年(はんとし)"],
+    ["分","わける","フン/プン/ブン","မိနစ် / ခွဲဝေ","分ける(わける), 5分(ごふん), 10分(じゅっぷん)"]
+  ]},
+  { id: 4, title: "Lesson 4", sub: "絵からできた漢字 2 (ခန္ဓာကိုယ်)", items: [
+    ["人","ひと","ジン/ニン","လူ","人(ひと), 日本人(にほんじん), 三人(さんにん)"],
+    ["子","こ","シ","ကလေး / သားသမီး","子ども(こども), 女の子(おんなのこ), 電子(でんし)"],
+    ["女","おんな","ジョ","မိန်းမ / အမျိုးသမီး","女の人(おんなのひと), 女性(じょせい), 女子(じょし)"],
+    ["男","おとこ","ダン/ナン","ယောက်ျား / အမျိုးသား","男の人(おとこのひと), 男性(だんせい), 男子(だんし)"],
+    ["目","め","モク","မျက်စိ / အချက်","目(め), 一番目(いちばんめ), 目的(もくてき)"],
+    ["口","くち/ぐち","コウ","ပါးစပ် / ဝင်ပေါက်","入口(いりぐち), 出口(でぐち), 人口(じんこう)"],
+    ["耳","みみ","ジ","နား","耳(みみ), 耳鼻科(じびか)"],
+    ["手","て","シュ","လက်","手(て), 手紙(てがみ), 歌手(かしゅ), 上手(じょうず)"],
+    ["足","あし/たりる","ソク","ခြေထောက် / လုံလောက်","足(あし), 足りる(たりる), 一足(いっそく)"],
+    ["力","ちから","リョク/リキ","စွမ်းအား / အင်အား","力(ちから), 電力(でんりょく)"]
+  ]},
+  { id: 5, title: "Lesson 5", sub: "絵からできた漢字 3 (မိသားစု/ပညာ)", items: [
+    ["父","ちち","フ","အဖေ","父(ちち), お父さん(おとうさん), 祖父(そふ)"],
+    ["母","はは","ボ","အမေ","母(はは), お母さん(おかあさん), 母国(ぼこく)"],
+    ["先","さき","セン","ရှေ့ / အရင်","先に(さきに), 先生(せんせい), 先月(せんげつ)"],
+    ["生","いきる/うまれる","セイ/ジョウ","အသက်ရှင်/မွေးဖွား","生きる(いきる), 学生(がくせい), 誕生日(たんじょうび)"],
+    ["学","まなぶ","ガク/ガッ","လေ့လာ/သင်ယူ","学ぶ(まなぶ), 学校(がっこう), 大学(だいがく)"],
+    ["校","-","コウ","ကျောင်း / အဆောက်အအုံ","学校(がっこう), 小学校(しょうがっこう), 校長(こうちょう)"],
+    ["友","とも","ユウ","သူငယ်ချင်း","友達(ともだち), 友人(ゆうじん), 友情(ゆうじょう)"],
+    ["本","もと","ホン/ボン/ポン","စာအုပ် / အရင်းအမြစ်","本(ほん), 日本(にほん), 一本(いっぽん)"],
+    ["毎","-","マイ","တိုင်း / စဉ်","毎日(まいにち), 毎月(まいつき), 毎年(まいとし)"],
+    ["何","なに/なん","カ","ဘာလဲ","何(なに), 何時(なんじ), 何人(なんにん)"]
+  ]},
+  { id: 6, title: "Lesson 6", sub: "方角 (အရပ်မျက်နှာ/တည်နေရာ)", items: [
+    ["前","まえ","ゼン","ရှေ့ / မတိုင်မီ","前(まえ), 午前(ごぜん), 名前(なまえ)"],
+    ["後","うしろ/あと","ゴ/コウ","နောက် / ပြီးနောက်","後ろ(うしろ), 後で(あとで), 午後(ごご)"],
+    ["外","そと/ほか","ガイ/ゲ","အပြင်","外(そと), 外国(がいこく), 外国人(がいこくじん)"],
+    ["左","ひだり","サ","ဘယ်ဘက်","左(ひだり), 左手(ひだりて), 左側(ひだりがわ)"],
+    ["右","みぎ","ウ/ユウ","ညာဘက်","右(みぎ), 右手(みぎて), 左右(さゆう)"],
+    ["東","ひがし","トウ","အရှေ့အရပ်","東(ひがし), 東京(とうきょう), 東口(ひがしぐち)"],
+    ["西","にし","セイ/サイ","အနောက်အရပ်","西(にし), 西口(にしぐち), 西洋(せいよう)"],
+    ["南","みなみ","ナン","တောင်အရပ်","南(みなみ), 南口(みなみぐち)"],
+    ["北","きた","ホク/ホッ","မြောက်အရပ်","北(きた), 北口(きたぐち), 北海道(ほっかいどう)"],
+    ["名","な","メイ/ミョウ","အမည် / နာမည်","名前(なまえ), 有名(ゆうめい), 名刺(めいし)"]
+  ]},
+  { id: 7, title: "Lesson 7", sub: "絵からできた漢字 4 (သဘာဝ/ယာဉ်)", items: [
+    ["牛","うし","ギュウ","နွား","牛(うし), 牛肉(ぎゅうにく), 牛乳(ぎゅうにゅう)"],
+    ["馬","うま","バ","မြင်း","馬(うま), 乗馬(じょうば)"],
+    ["魚","さかな","ギョ","ငါး","魚(さかな), 人魚(にんぎょ), 金魚(きんぎょ)"],
+    ["貝","かい","-","ခရု / ကမာခွံ","貝(かい), 貝殻(かいがら)"],
+    ["雨","あめ","ウ","မိုး","雨(あめ), 大雨(おおあめ), 雨期(うき)"],
+    ["天","あまつ","テン","ကောင်းကင်","天気(てんき), 天国(てんこく), 天才(てんさい)"],
+    ["気","-","キ/ケ","စိတ် / ရာသီ","電気(でんき), 元気(げんき), 気持ち(きもち)"],
+    ["車","くるま","シャ","ကား / ယာဉ်","車(くるま), 電車(でんしゃ), 自動車(じどうしゃ)"],
+    ["門","かど","モン","တံခါးဝ / ဂိတ်","門(もん), 専門(せんもん)"],
+    ["午","-","ゴ","နေ့လယ်အချိန်","午前(ごぜん), 午後(ごご), 正午(しょうご)"]
+  ]},
+  { id: 8, title: "Lesson 8", sub: "形容詞 (Adjectives)", items: [
+    ["大","おおきい","ダイ/タイ","ကြီးသော","大きい(おおきい), 大学(だいがく)"],
+    ["小","ちいさい","ショウ","ငယ်သော","小さい(ちいさい), 小学校(しょうがっこう), 小川(おがわ)"],
+    ["高","たかい","コウ","မြင့်သော / ဈေးကြီး","高い(たかい), 高校(こうこう), 最高(さいこう)"],
+    ["安","やすい","アン","ဈေးပေါ / အေးချမ်း","安い(やすい), 安心(あんしん), 安全(あんぜん)"],
+    ["新","あたらしい","シン","အသစ်","新しい(あたらしい), 新聞(しんぶん), 新幹線(しんかんせん)"],
+    ["古","ふるい","コ","အဟောင်း","古い(ふるい), 中古(ちゅうこ), 古本(ふるほん)"],
+    ["長","ながい","チョウ","ရှည်လျား / ခေါင်းဆောင်","長い(ながい), 社長(しゃちょう), 校長(こうちょう)"],
+    ["多","おおい","タ","များပြားသော","多い(おおい), 多少(たしょう)"],
+    ["少","すくない/すこし","ショウ","နည်းသော","少ない(すくない), 少し(すこし), 少女(しょうじょ)"],
+    ["早","はやい","ソウ","စောသော / မြန်","早い(はやい), 早朝(そうちょう)"]
+  ]},
+  { id: 9, title: "Lesson 9", sub: "動詞 (Verbs)", items: [
+    ["行","いく","コウ/ギョウ","သွားသည်","行く(いく), 銀行(ぎんこう), 旅行(りょこう)"],
+    ["来","くる","ライ","လာသည်","来る(くる), 来週(らいしゅう), 来年(らいねん)"],
+    ["食","たべる","ショク","စားသည်","食べる(たべる), 食べ物(たべもの), 食事(しょくじ)"],
+    ["見","みる","ケン","ကြည့်သည်","見る(みる), 見せる(みせる), 意見(いけん)"],
+    ["入","はいる/いる","ニュウ","ဝင်သည် / ထည့်","入る(はいる), 入れる(いれる), 入口(いりぐち)"],
+    ["出","でる/だす","シュツ","ထွက်သည် / ထုတ်","出る(でる), 出す(だす), 出口(でぐち)"],
+    ["立","たつ","リツ","ရပ်သည်","立つ(たつ), 国立(こくりつ), 設立(せつりつ)"],
+    ["書","かく","ショ","ရေးသည်","書く(かく), 辞書(じしょ), 書道(しょどう)"],
+    ["言","いう/こと","ゲン/ゴン","ပြောသည်","言う(いう), 言葉(ことば), 言語(げんご)"],
+    ["飲","のむ","イン","သောက်သည်","飲む(のむ), 飲み物(のみもの), 飲食店(いんしょくてん)"]
+  ]},
+  { id: 10, title: "Lesson 10", sub: "組み合わせ漢字 1", items: [
+    ["話","はなす/はなし","ワ","စကားပြော / ပုံပြင်","話す(はなす), 電話(でんわ), 会話(かいわ)"],
+    ["読","よむ","ドク","ဖတ်သည်","読む(よむ), 読書(どくしょ), 読者(どくしゃ)"],
+    ["語","かたる","ゴ","ဘာသာစကား","日本語(にほんご), 英語(えいご), 単語(たんご)"],
+    ["間","あいだ/ま","カン/ケン","အကြား / ကာလ","間(あいだ), 時間(じかん), 間に合う(まにあう)"],
+    ["聞","きく","ブン/モン","နားထောင် / မေး","聞く(きく), 新聞(しんぶん)"],
+    ["買","かう","バイ","ဝယ်သည်","買う(かう), 買い物(かいもの), 売買(ばいばい)"],
+    ["休","やすむ","キュウ","အနားယူ","休む(やすむ), 休み(やすみ), 休日(きゅうじつ)"],
+    ["時","とき","ジ","အချိန် / နာရီ","時(とき), 1時(いちじ), 時間(じかん), 時計(とけい)"],
+    ["週","-","シュウ","တစ်ပတ် (Week)","今週(こんしゅう), 来週(らいしゅう), 毎週(まいしゅう)"],
+    ["道","みち","ドウ","လမ်း / နည်းလမ်း","道(みち), 水道(すいどう), 書道(しょどう)"]
+  ]},
+  { id: 11, title: "Lesson 11", sub: "組み合わせ漢字 2", items: [
+    ["今","いま","コン/キン","ယခု / လက်ရှိ","今(いま), 今月(こんげつ), 今年(ことし), 今日(きょう)"],
+    ["会","あう","カイ/エ","တွေ့ဆုံ / အစည်းအဝေး","会う(あう), 会社(かいしゃ), 会話(かいわ)"],
+    ["社","やしろ","シャ/ジャ","ကုမ္ပဏီ / နတ်စင်","会社(かいしゃ), 社長(しゃちょう), 神社(じんじゃ)"],
+    ["店","みせ","テン","ဆိုင်","店(みせ), 店員(てんいん), 喫茶店(きっさてん)"],
+    ["駅","-","エキ","ဘူတာရုံ","駅(えき), 駅前(えきまえ), 駅員(えきいん)"],
+    ["花","はな","カ","ပန်းပွင့်","花(はな), 花見(はなみ), 花火(はなび)"],
+    ["国","くに","コク/コッ","နိုင်ငံ","国(くに), 外国(がいこく), 中国(ちゅうごく)"],
+    ["白","しろ/しろい","ハク","အဖြူရောင်","白(しろ), 白い(しろい), 面白い(おもしろい)"],
+    ["空","そら/あく","クウ","ကောင်းကင် / လွတ်လပ်","空(そら), 空気(くうき), 空港(くうこう)"],
+    ["電","-","デン","လျှပ်စစ်မီး","電気(でんき), 電車(でんしゃ), 電話(でんわ)"]
+  ]}
+];
+
+// ================= STATE & STORAGE =================
+const STORAGE_KEY = "kanjiSapphireProgress_icy_complete_v1";
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+  xp: 0,
+  streak: 0,
+  hearts: 5,
+  completed: []
+};
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  document.getElementById("xp").textContent = state.xp;
+  document.getElementById("streak").textContent = state.streak;
+  document.getElementById("hearts").textContent = state.hearts;
+}
+
+let currentLesson = null;
+let flashIdx = 0, flashFlipped = false;
+let writeIdx = 0, showGuide = true;
+let quizIdx = 0, quizScore = 0;
+
+// ================= NAVIGATION =================
+function goHome() {
+  document.getElementById("homeView").classList.remove("hidden");
+  document.getElementById("lessonView").classList.add("hidden");
+  renderPath();
+}
+
+function renderPath() {
+  const wrap = document.getElementById("pathContainer");
+  wrap.innerHTML = "";
+  LESSONS.forEach((l, i) => {
+    const row = document.createElement("div");
+    row.className = "node-row";
+    const offset = Math.sin(i * 1.1) * 65;
+    row.style.transform = `translateX(${offset}px)`;
+    const isDone = state.completed.includes(l.id);
+    row.innerHTML = `
+      <div class="lesson-node ${isDone ? "done" : ""}" onclick="openLesson(${l.id})">
+        <div class="node-circle">${isDone ? "✓" : l.items[0][0]}</div>
+        <div class="node-title">${l.title}</div>
+        <div class="node-sub">${l.sub}</div>
+      </div>
+    `;
+    wrap.appendChild(row);
+  });
+}
+
+function openLesson(id) {
+  currentLesson = LESSONS.find(l => l.id === id);
+  flashIdx = 0; flashFlipped = false;
+  writeIdx = 0; quizIdx = 0; quizScore = 0;
+  document.getElementById("homeView").classList.add("hidden");
+  document.getElementById("lessonView").classList.remove("hidden");
+  document.getElementById("lessonHeader").textContent = `${currentLesson.title}: ${currentLesson.sub}`;
+  switchTab("list", document.querySelector(".tab-btn"));
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  if (tab === "list") renderList();
+  else if (tab === "flash") renderFlash();
+  else if (tab === "write") renderWrite();
+  else if (tab === "quiz") renderQuiz();
+}
+
+// ================= TAB 1: LIST =================
+function renderList() {
+  const box = document.getElementById("tabContent");
+  box.innerHTML = `<div class="kanji-grid">${
+    currentLesson.items.map(k => `
+      <div class="kanji-card">
+        <div class="kanji-top">
+          <div class="kanji-char">${k[0]}</div>
+          <button class="sound-btn" onclick="playJapaneseAudio('${k[0]}')">🔊 အသံ</button>
+        </div>
+        <div class="meaning">${k[3]}</div>
+        <div class="reading"><b>Kun:</b> ${k[1]}<br><b>On:</b> ${k[2]}</div>
+        <div class="example">${k[4]}</div>
+      </div>
+    `).join("")
+  }</div>`;
+}
+
+// ================= TAB 2: FLASHCARDS =================
+function renderFlash() {
+  const k = currentLesson.items[flashIdx];
+  const box = document.getElementById("tabContent");
+  box.innerHTML = `
+    <div class="flash-wrap">
+      <div style="color:var(--muted); font-weight:700;">ကတ် ${flashIdx + 1} / ${currentLesson.items.length}</div>
+      <div class="flashcard" onclick="flashFlipped=!flashFlipped; renderFlash();">
+        ${!flashFlipped
+          ? `<div class="kanji-char" style="font-size:4.6rem;">${k[0]}</div><p style="color:var(--muted); margin-top:12px;">အဓိပ္ပာယ်ကြည့်ရန် နှိပ်ပါ</p>`
+          : `<div class="meaning" style="font-size:1.5rem;">${k[3]}</div>
+             <div class="reading" style="margin-top:10px;"><b>Kun:</b> ${k[1]} | <b>On:</b> ${k[2]}</div>
+             <div class="example" style="margin-top:12px;">${k[4]}</div>`
+        }
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+        <button class="btn-glass" onclick="flashIdx=(flashIdx-1+${currentLesson.items.length})%${currentLesson.items.length}; flashFlipped=false; renderFlash();">← ယခင်</button>
+        <button class="btn" onclick="playJapaneseAudio('${k[0]}')">🔊 အသံထွက်</button>
+        <button class="btn-glass" onclick="flashIdx=(flashIdx+1)%${currentLesson.items.length}; flashFlipped=false; renderFlash();">နောက် →</button>
+      </div>
+    </div>
+  `;
+}
+
+// ================= TAB 3: WRITING CANVAS =================
+let ctx, drawing = false;
+function renderWrite() {
+  const k = currentLesson.items[writeIdx];
+  const box = document.getElementById("tabContent");
+  box.innerHTML = `
+    <div class="canvas-area">
+      <div style="font-weight:700;">${k[0]} (${k[3]}) — ကတ် ${writeIdx + 1} / ${currentLesson.items.length}</div>
+      <canvas id="drawCanvas" width="300" height="300"></canvas>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+        <button class="btn-glass" onclick="writeIdx=(writeIdx-1+${currentLesson.items.length})%${currentLesson.items.length}; renderWrite();">← ယခင်</button>
+        <button class="btn" onclick="playJapaneseAudio('${k[0]}')">🔊 အသံ</button>
+        <button class="btn-glass" onclick="showGuide=!showGuide; drawGrid('${k[0]}');">👁 လမ်းညွှန်</button>
+        <button class="btn-glass" onclick="drawGrid('${k[0]}');">🗑 ဖျက်မည်</button>
+        <button class="btn-glass" onclick="writeIdx=(writeIdx+1)%${currentLesson.items.length}; renderWrite();">နောက် →</button>
+      </div>
+    </div>
+  `;
+  const canvas = document.getElementById("drawCanvas");
+  ctx = canvas.getContext("2d");
+  drawGrid(k[0]);
+
+  const pos = e => {
+    const r = canvas.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: (t.clientX - r.left) * (canvas.width / r.width), y: (t.clientY - r.top) * (canvas.height / r.height) };
+  };
+  const start = e => { e.preventDefault(); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+  const move = e => {
+    if (!drawing) return;
+    e.preventDefault();
+    const p = pos(e);
+    ctx.strokeStyle = "#0369a1";
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  };
+  const end = () => { drawing = false; };
+
+  canvas.addEventListener("mousedown", start);
+  canvas.addEventListener("mousemove", move);
+  window.addEventListener("mouseup", end);
+  canvas.addEventListener("touchstart", start, { passive: false });
+  canvas.addEventListener("touchmove", move, { passive: false });
+  canvas.addEventListener("touchend", end);
+}
+
+function drawGrid(char) {
+  ctx.clearRect(0, 0, 300, 300);
+  ctx.strokeStyle = "#7dd3fc";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6, 6]);
+  ctx.beginPath();
+  ctx.moveTo(150, 0); ctx.lineTo(150, 300);
+  ctx.moveTo(0, 150); ctx.lineTo(300, 150);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  if (showGuide) {
+    ctx.fillStyle = "rgba(3, 105, 161, 0.2)";
+    ctx.font = "bold 210px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(char, 150, 160);
+  }
+}
+
+// ================= TAB 4: QUIZ =================
+function renderQuiz() {
+  const box = document.getElementById("tabContent");
+  if (quizIdx >= currentLesson.items.length) {
+    if (!state.completed.includes(currentLesson.id)) {
+      state.completed.push(currentLesson.id);
+      state.streak += 1;
+    }
+    state.xp += quizScore * 10;
+    saveState();
+    box.innerHTML = `
+      <div style="text-align:center; padding:24px;">
+        <div style="font-size:3rem;">💎</div>
+        <h2>${currentLesson.title} ပြီးဆုံးပါပြီ!</h2>
+        <p style="margin:10px 0; color:var(--muted);">အမှတ်: ${quizScore} / ${currentLesson.items.length} (+${quizScore * 10} XP)</p>
+        <div style="display:flex; gap:10px; justify-content:center; margin-top:16px;">
+          <button class="btn" onclick="goHome()">Lessons သို့ပြန်မည်</button>
+          <button class="btn-glass" onclick="quizIdx=0; quizScore=0; renderQuiz();">ထပ်ဖြေမည်</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const q = currentLesson.items[quizIdx];
+  const allMeanings = currentLesson.items.map(i => i[3]);
+  const options = [q[3]];
+  while (options.length < 4) {
+    const r = allMeanings[Math.floor(Math.random() * allMeanings.length)];
+    if (!options.includes(r)) options.push(r);
+  }
+  options.sort(() => Math.random() - 0.5);
+
+  box.innerHTML = `
+    <div style="text-align:center;">
+      <div style="color:var(--muted); font-weight:700;">မေးခွန်း ${quizIdx + 1} / ${currentLesson.items.length}</div>
+      <div class="kanji-char" style="font-size:4.2rem; margin:14px 0;">${q[0]}</div>
+      <button class="sound-btn" onclick="playJapaneseAudio('${q[0]}')">🔊 အသံနားထောင်ရန်</button>
+      <div class="quiz-options">
+        ${options.map(opt => `<button class="opt-btn" onclick="answerQuiz(this, '${opt.replace(/'/g, "\\'")}', '${q[3].replace(/'/g, "\\'")}')">${opt}</button>`).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function answerQuiz(btn, picked, correct) {
+  document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+  if (picked === correct) {
+    btn.classList.add("correct");
+    quizScore++;
+  } else {
+    btn.classList.add("wrong");
+    state.hearts = Math.max(0, state.hearts - 1);
+    saveState();
+  }
+  setTimeout(() => {
+    quizIdx++;
+    renderQuiz();
+  }, 700);
+}
+
+function toggleNotes(show) {
+  document.getElementById("notesModal").classList.toggle("hidden", !show);
+}
+
+// INIT
+saveState();
+renderPath();
+</script>
+</body>
+</html>
